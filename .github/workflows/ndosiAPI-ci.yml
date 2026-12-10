@@ -1,0 +1,69 @@
+name: Ndosi API CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # GitHub cron runs in UTC. South Africa (SAST) is UTC+2 with no DST,
+    # so 22:00 UTC = 00:00 SAST every day.
+    - cron: '0 22 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndosi-api-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Compile only. The API tests run in the api-test job below.
+      - name: Compile main and test sources
+        run: mvn --batch-mode --no-transfer-progress test-compile
+
+  api-test:
+    name: API test
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run Rest-Assured API tests
+        run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-results
+          path: |
+            test-output/
+            target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 7
