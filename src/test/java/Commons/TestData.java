@@ -34,5 +34,17 @@ public class TestData {
 
     public static String groupID = "02215ab2-c57b-43e0-89f8-7538977ffda3";
 
+    public static String adminUsername(){
+        return "admin@gmail.com";
+
+    }
+
+    public static String adminPassword(){
+        return "@12345678";
+
+    }
+
+
+
 
 }
