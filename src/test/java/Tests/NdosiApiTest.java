@@ -11,7 +11,7 @@ import static org.testng.Assert.assertNotNull;
 
 public class NdosiApiTest {
 
-    @Test
+    @Test ()
     public void testRegister(){
         Response response = RegisterUserRequestBuilder.registerUser();
         assertEquals(response.getStatusCode(), 201, "Expected status code 201 for a successful user registration");
@@ -19,12 +19,23 @@ public class NdosiApiTest {
         System.out.println("Registered User ID:" + RegisterUserRequestBuilder.getRegisteredUserId());
     }
 
-    @Test
+    @Test (dependsOnMethods = "testRegister")
     public void testLogin(){
         Response response = LoginUserRequestBuilder.loginUser();
         assertEquals(response.getStatusCode(), 200, "Expected status code 200 for a successful user login");
         assertNotNull(LoginUserRequestBuilder.getLoggedInUserToken(), "User logged in token should not be null");
         System.out.println("User Logged in Token: " + LoginUserRequestBuilder.getLoggedInUserToken());
+
+    }
+
+    @Test (dependsOnMethods = "testLogin")
+    public void testApproveRegisteredUser(){
+
+        Response response = LoginUserRequestBuilder.approveRegisteredUser();
+        assertEquals(response.getStatusCode(), 200, "Expected status code 200 for a successful user approval");
+        assertEquals(LoginUserRequestBuilder.getUserApprovalStatus(), "approved", "Expected approval Status approved for a successful user approval");
+        System.out.println("User approval status: " + LoginUserRequestBuilder.getUserApprovalStatus());
+
 
     }
 
