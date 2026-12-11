@@ -43,6 +43,10 @@ public class TestData {
         return "@12345678";
 
     }
+    public static String adminRole(){
+        return "admin";
+
+    }
 
 
 

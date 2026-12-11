@@ -2,6 +2,7 @@ package Tests;
 
 import RequestBuilder.LoginUserRequestBuilder;
 import RequestBuilder.RegisterUserRequestBuilder;
+import RequestBuilder.UpdateUserRoleRequestBuilder;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
@@ -36,6 +37,15 @@ public class NdosiApiTest {
         assertEquals(LoginUserRequestBuilder.getUserApprovalStatus(), "approved", "Expected approval Status approved for a successful user approval");
         System.out.println("User approval status: " + LoginUserRequestBuilder.getUserApprovalStatus());
 
+    }
+
+    @Test (dependsOnMethods = "testApproveRegisteredUser")
+    public void testUpdateUserRole(){
+
+        Response response = UpdateUserRoleRequestBuilder.userRole();
+        assertEquals(response.getStatusCode(), 200, "Expected status code 200 for a successful user role update");
+        assertEquals(UpdateUserRoleRequestBuilder.getUpdatedUserRoleMessage(), "User role updated successfully", "Expected message: User role updated successfully");
+        System.out.println("User role update message: " + UpdateUserRoleRequestBuilder.getUpdatedUserRoleMessage());
 
     }
 
