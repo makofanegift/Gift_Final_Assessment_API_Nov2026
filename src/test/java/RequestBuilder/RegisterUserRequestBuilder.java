@@ -12,6 +12,8 @@ import static PayloadBuilder.RegisterUserPayload.registerUserPayload;
 public class RegisterUserRequestBuilder {
 
     private static String registeredUserId;
+    private static String registeredUserEmail;
+    private static String registeredUserPassword;
 
     public static Response registerUser(){
         String firstName = generateFirstName();
@@ -33,8 +35,19 @@ public class RegisterUserRequestBuilder {
                 .response();
 
         registeredUserId = response.jsonPath().getString("data.id");
+        // Keep the credentials used at registration so the new user can log in later
+        registeredUserEmail = email;
+        registeredUserPassword = password;
         return response;
 
+    }
+
+    public static String getRegisteredUserEmail(){
+        return registeredUserEmail;
+    }
+
+    public static String getRegisteredUserPassword(){
+        return registeredUserPassword;
     }
 
     public static String getRegisteredUserId(){
