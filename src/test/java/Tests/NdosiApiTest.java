@@ -49,4 +49,14 @@ public class NdosiApiTest {
 
     }
 
+    @Test (dependsOnMethods = "testUpdateUserRole")
+    public void testNewUserLogin(){
+
+        Response response = LoginUserRequestBuilder.newlyRegisteredUserLogin();
+        assertEquals(response.getStatusCode(), 200, "Expected status code 200 for a successful new user login");
+        assertEquals(LoginUserRequestBuilder.getUpdatedNewUserRole(), "admin", "Expected the admin for an updated new user role");
+        System.out.println("Updated new user role is: " + LoginUserRequestBuilder.getUpdatedNewUserRole());
+
+    }
+
 }
