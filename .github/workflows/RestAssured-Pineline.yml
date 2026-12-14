@@ -1,4 +1,4 @@
-name: Ndosi API CI
+name: Ndosi RestAssured Pipeline Framework
 
 on:
   push:

@@ -63,6 +63,14 @@
             <version>2.15.0</version>
         </dependency>
 
+        <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-testng -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>3.2.0</version>
+            <scope>test</scope>
+        </dependency>
+
 
     </dependencies>
 
