@@ -1,9 +1,6 @@
 package Commons;
 
 import com.github.javafaker.Faker;
-import org.testng.annotations.Test;
-
-import java.util.Locale;
 
 public class TestData {
 
